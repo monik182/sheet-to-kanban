@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogFooter,
 } from '@/components/ui/pixel/dialog'
-import { Input } from '@/components/ui/pixel/input'
+import { Input, Textarea } from '@/components/ui/pixel/input'
 import { Label } from '@/components/ui/pixel/label'
 import { Button } from '@/components/ui/pixel/button'
 import { Badge } from '@/components/ui/pixel/badge'
@@ -174,10 +174,19 @@ export function NewItemModal({ open, onClose, onSave, editCard }: NewItemModalPr
           <div>
             <Label htmlFor="item-observation">Observation</Label>
             <Input
-              id="item-observation"
+              aria-label="Observation"
               placeholder="Notes or observations"
               value={observation}
               onChange={e => setObservation(e.target.value)}
+              className="md:hidden"
+            />
+            <Textarea
+              id="item-observation"
+              rows={3}
+              placeholder="Notes or observations"
+              value={observation}
+              onChange={e => setObservation(e.target.value)}
+              className="hidden md:block md:resize-y"
             />
           </div>
 

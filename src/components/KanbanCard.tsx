@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Copy, Pencil, Zap } from 'lucide-react'
+import { Check, Copy, Pencil, Sparkles } from 'lucide-react'
 import type { SheetCard } from '../types'
 import { getPriorityColor } from '../utils/constants'
 import { Card, CardContent } from '@/components/ui/pixel/card'
@@ -96,7 +96,7 @@ export function KanbanCard({ card, columns, onDragStart, onDragEnd, onEdit, onBu
             )}
             <div className="ml-auto flex shrink-0 gap-1.5">
               <Button size="icon" variant="default" className="max-md:size-9" onClick={() => onBuildWithAI(card)} title="Build with AI" aria-label="Build with AI">
-                <Zap size={14} />
+                <Sparkles size={14} />
               </Button>
               <Button size="icon" variant="default" className="max-md:size-9" onClick={handleCopy} title="Copy to clipboard" aria-label="Copy to clipboard">
                 {copied ? <Check size={14} /> : <Copy size={14} />}
