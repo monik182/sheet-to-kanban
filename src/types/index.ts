@@ -28,4 +28,4 @@ export interface ChatMessage {
   isError?: boolean
 }
 
-export type ClaudeModel = 'claude-sonnet-4-20250514' | 'claude-opus-4-20250514'
+export type ClaudeModel = 'claude-sonnet-5-5' | 'claude-opus-5-5' | 'claude-haiku-5-5'

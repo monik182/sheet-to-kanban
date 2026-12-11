@@ -27,7 +27,7 @@ A pixel-art themed Kanban board that uses Google Sheets as its backend, with an 
 - Integrated Claude AI assistant for refining product ideas
 - "Build with AI" button on any card generates a structured prompt
 - Resizable split-pane layout — work on your board and chat side by side
-- Supports Claude Sonnet and Opus models
+- Supports Claude Sonnet, Opus and Haiku models
 
 <!-- Replace with a screenshot of the chat panel open alongside the board -->
 ![AI Chat Panel](screenshots/chat-panel.png)

@@ -60,12 +60,12 @@ export function KanbanBoard({ cards, onStatusChange, onEdit, onBuildWithAI }: Ka
   }, [activeTab])
 
   return (
-    <>
+    <div className="flex h-full min-h-0 flex-col">
       {/* Mobile tab bar */}
       <div
         ref={tabBarRef}
-        className="md:hidden flex overflow-x-auto border-b-4 border-[var(--foreground)] bg-white shrink-0 scrollbar-none"
-        style={{ WebkitOverflowScrolling: 'touch' }}
+        className="md:hidden flex shrink-0 overflow-x-auto border-b-2 border-foreground bg-white scrollbar-none"
+        role="tablist"
       >
         {columns.map((status, i) => {
           const color = getColumnColor(status)
@@ -73,26 +73,29 @@ export function KanbanBoard({ cards, onStatusChange, onEdit, onBuildWithAI }: Ka
           return (
             <button
               key={status}
+              role="tab"
+              aria-selected={i === activeTab}
               onClick={() => setActiveTab(i)}
-              className={`shrink-0 px-3 py-2 text-[9px] font-pixel flex items-center gap-1.5 border-b-3 transition-colors ${
+              className={`flex shrink-0 cursor-pointer items-center gap-1.5 border-b-4 px-3 py-2.5 font-pixel text-[13px] ${
                 i === activeTab
-                  ? `${color.header} border-[var(--foreground)]`
-                  : 'border-transparent text-[var(--muted-foreground)]'
+                  ? `${color.header} border-foreground`
+                  : 'border-transparent text-muted-foreground'
               }`}
             >
-              <span className={`w-2 h-2 ${color.dot}`} />
+              <span className={`size-2 ${color.dot}`} />
               {status}
-              <span className="text-[8px] bg-white/60 px-1 py-0.5">{count}</span>
+              <span className="bg-white/70 px-1 font-body text-[11px] font-semibold">{count}</span>
             </button>
           )
         })}
       </div>
 
       {/* Mobile: single column view */}
-      <div className="md:hidden flex-1 overflow-y-auto p-3">
+      <div className="md:hidden min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
         {columns[activeTab] && (
           <KanbanColumn
             status={columns[activeTab]}
+            columns={columns}
             cards={cardsByColumn[columns[activeTab]] ?? []}
             onDrop={handleDrop}
             onDragStart={setDraggedCardId}
@@ -104,12 +107,13 @@ export function KanbanBoard({ cards, onStatusChange, onEdit, onBuildWithAI }: Ka
         )}
       </div>
 
-      {/* Desktop: all columns side by side */}
-      <div className="hidden md:flex! gap-4 p-4 overflow-x-auto h-full items-stretch justify-between">
+      {/* Desktop: all columns side by side, each scrolls on its own */}
+      <div className="hidden min-h-0 flex-1 items-stretch gap-4 overflow-x-auto p-4 px-scroll md:flex">
         {columns.map(status => (
           <KanbanColumn
             key={status}
             status={status}
+            columns={columns}
             cards={cardsByColumn[status] ?? []}
             onDrop={handleDrop}
             onDragStart={setDraggedCardId}
@@ -119,6 +123,6 @@ export function KanbanBoard({ cards, onStatusChange, onEdit, onBuildWithAI }: Ka
           />
         ))}
       </div>
-    </>
+    </div>
   )
 }

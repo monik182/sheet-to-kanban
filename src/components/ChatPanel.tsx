@@ -1,14 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
+import { X } from 'lucide-react'
 import type { ClaudeModel } from '../types'
 import { useChatSession } from '../hooks/useChatSession'
-import { Button } from '@/components/ui/pixelact-ui/button'
+import { Button } from '@/components/ui/pixel/button'
+import { Textarea } from '@/components/ui/pixel/input'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/pixelact-ui/select'
+} from '@/components/ui/pixel/select'
 
 interface ChatPanelProps {
   claudeApiKey: string
@@ -48,40 +50,42 @@ export function ChatPanel({ claudeApiKey, initialPrompt, onClose }: ChatPanelPro
   }
 
   return (
-    <div className="flex flex-col h-full bg-[var(--background)] border-l-0">
+    <div className="flex h-full min-h-0 flex-col bg-background">
       {/* Header */}
-      <div className="flex items-center justify-between px-3 py-2 border-b-4 border-[var(--foreground)] bg-[var(--primary)] shrink-0">
-        <span className="text-[10px] font-pixel text-[var(--foreground)]">Chat with AI</span>
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-foreground bg-primary px-3 py-2">
+        <span className="font-pixel text-base leading-none text-foreground">Chat with AI</span>
         <div className="flex items-center gap-2">
           <Select value={model} onValueChange={(v) => setModel(v as ClaudeModel)}>
-            <SelectTrigger size="sm" font="pixel" className="h-7 text-[8px] w-[120px]">
+            <SelectTrigger aria-label="Model" className="w-32">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent font="pixel">
-              <SelectItem value="claude-sonnet-4-20250514">Sonnet 4</SelectItem>
-              <SelectItem value="claude-opus-4-20250514">Opus 4</SelectItem>
+            <SelectContent>
+              <SelectItem value="claude-sonnet-5-5">Sonnet 5.5</SelectItem>
+              <SelectItem value="claude-opus-5-5">Opus 5.5</SelectItem>
+              <SelectItem value="claude-haiku-5-5">Haiku 5.5</SelectItem>
             </SelectContent>
           </Select>
           <Button
             onClick={onClose}
             variant="secondary"
-            size="sm"
+            size="icon"
             title="Close chat"
+            aria-label="Close chat"
           >
-            x
+            <X size={16} />
           </Button>
         </div>
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-3">
+      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 px-scroll">
         {messages.map((msg, i) => (
           <div
             key={i}
             className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={`max-w-[85%] px-3 py-2 text-xs font-body whitespace-pre-wrap break-words border-2 ${
+              className={`max-w-[85%] px-3 py-2 text-sm font-body whitespace-pre-wrap break-words border-2 ${
                 msg.isError
                   ? 'bg-red-50 border-red-400 text-red-700'
                   : msg.role === 'user'
@@ -95,7 +99,7 @@ export function ChatPanel({ claudeApiKey, initialPrompt, onClose }: ChatPanelPro
         ))}
         {isLoading && (
           <div className="flex justify-start">
-            <div className="max-w-[85%] px-3 py-2 text-xs font-body border-2 border-[var(--foreground)] bg-white text-[var(--muted-foreground)]">
+            <div className="max-w-[85%] px-3 py-2 text-sm font-body border-2 border-[var(--foreground)] bg-white text-[var(--muted-foreground)]">
               Thinking...
             </div>
           </div>
@@ -104,21 +108,21 @@ export function ChatPanel({ claudeApiKey, initialPrompt, onClose }: ChatPanelPro
       </div>
 
       {/* Input */}
-      <div className="border-t-4 border-[var(--foreground)] p-3 shrink-0">
+      <div className="shrink-0 border-t-2 border-foreground bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="flex gap-2">
-          <textarea
+          <Textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={isLoading}
             placeholder="Type a message..."
             rows={2}
-            className="pixel__input pixel-font max-w-full outline-none p-2 bg-background text-foreground shadow-(--pixel-box-shadow) box-shadow-margin flex-1 resize-none text-xs disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex-1"
           />
           <Button
             onClick={handleSend}
             disabled={isLoading || !input.trim()}
-            size="sm"
+            variant="success"
             className="self-end"
           >
             Send

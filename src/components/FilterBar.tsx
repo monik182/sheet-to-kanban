@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react'
 import type { SheetCard, FilterState } from '../types'
-import { Input } from '@/components/ui/pixelact-ui/input'
-import { Button } from '@/components/ui/pixelact-ui/button'
+import { Input } from '@/components/ui/pixel/input'
+import { Button } from '@/components/ui/pixel/button'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/pixelact-ui/select'
+} from '@/components/ui/pixel/select'
 
 interface FilterBarProps {
   filters: FilterState
@@ -39,13 +39,19 @@ export function FilterBar({ filters, onChange, cards, filteredCount, onNewItem }
     onChange({ ...filters, [key]: value })
   }
 
+  const count = (
+    <span className="font-pixel text-xs text-muted-foreground">
+      {filteredCount} of {cards.length} ideas{hasFilters ? ' (filtered)' : ''}
+    </span>
+  )
+
   const filterControls = (
     <>
       <Select value={filters.priority || '_all'} onValueChange={v => update('priority', v === '_all' ? '' : v)}>
-        <SelectTrigger font="pixel" className="w-full md:w-[160px] text-[9px]">
+        <SelectTrigger aria-label="Filter by priority" className="md:w-40">
           <SelectValue placeholder="All priorities" />
         </SelectTrigger>
-        <SelectContent font="pixel" className="text-[9px] bg-white">
+        <SelectContent>
           <SelectItem value="_all">All priorities</SelectItem>
           {priorities.map(p => (
             <SelectItem key={p} value={String(p)}>P{p}</SelectItem>
@@ -54,10 +60,10 @@ export function FilterBar({ filters, onChange, cards, filteredCount, onNewItem }
       </Select>
 
       <Select value={filters.tag || '_all'} onValueChange={v => update('tag', v === '_all' ? '' : v)}>
-        <SelectTrigger font="pixel" className="w-full md:w-[140px] text-[9px]">
+        <SelectTrigger aria-label="Filter by tag" className="md:w-36">
           <SelectValue placeholder="All tags" />
         </SelectTrigger>
-        <SelectContent font="pixel" className="text-[9px] bg-white">
+        <SelectContent>
           <SelectItem value="_all">All tags</SelectItem>
           {tags.map(t => (
             <SelectItem key={t} value={t}>{t}</SelectItem>
@@ -66,10 +72,10 @@ export function FilterBar({ filters, onChange, cards, filteredCount, onNewItem }
       </Select>
 
       <Select value={filters.saas || 'all'} onValueChange={v => update('saas', v)}>
-        <SelectTrigger font="pixel" className="w-full md:w-[140px] text-[9px]">
+        <SelectTrigger aria-label="Filter by SaaS" className="md:w-36">
           <SelectValue placeholder="SaaS: All" />
         </SelectTrigger>
-        <SelectContent font="pixel" className="text-[9px] bg-white">
+        <SelectContent>
           <SelectItem value="all">SaaS: All</SelectItem>
           <SelectItem value="yes">SaaS: Yes</SelectItem>
           <SelectItem value="no">SaaS: No</SelectItem>
@@ -77,12 +83,7 @@ export function FilterBar({ filters, onChange, cards, filteredCount, onNewItem }
       </Select>
 
       {hasFilters && (
-        <Button
-          onClick={() => onChange(EMPTY_FILTERS)}
-          variant="link"
-          size="sm"
-          className="text-[9px]"
-        >
+        <Button onClick={() => onChange(EMPTY_FILTERS)} variant="link" size="sm">
           Clear
         </Button>
       )}
@@ -90,55 +91,43 @@ export function FilterBar({ filters, onChange, cards, filteredCount, onNewItem }
   )
 
   return (
-    <div className="px-4 py-2.5 border-b-4 border-[var(--foreground)] bg-white shrink-0">
-      {/* Top row: search + actions */}
+    <div className="shrink-0 border-b-2 border-foreground bg-white px-3 py-2.5 md:px-4">
       <div className="flex items-center gap-2 md:gap-3">
         <Input
-          type="text"
+          type="search"
+          aria-label="Search ideas"
           placeholder="Search ideas..."
           value={filters.search}
           onChange={e => update('search', e.target.value)}
-          className="flex-1 md:flex-none md:w-100 text-xs font-body"
+          className="min-w-0 flex-1 md:w-72 md:flex-none"
         />
 
-        {/* Mobile: filter toggle */}
         <Button
           onClick={() => setFiltersOpen(!filtersOpen)}
-          variant="secondary"
-          size="sm"
-          className="md:hidden text-[9px]"
+          variant={hasFilters ? 'warning' : 'secondary'}
+          size="icon"
+          className="md:hidden"
+          aria-label="Toggle filters"
+          aria-expanded={filtersOpen}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square">
+            <path d="M3 4h18l-7 9v6l-4 2v-8z" />
           </svg>
-          {hasFilters && <span className="w-1.5 h-1.5 bg-red-500 rounded-full" />}
         </Button>
 
-        <Button
-          onClick={onNewItem}
-          size="sm"
-          className="text-[9px]"
-        >
+        <Button onClick={onNewItem} variant="success" className="shrink-0">
           + New
         </Button>
 
-        {/* Desktop: inline filters */}
-        <div className="hidden md:flex items-center gap-3">
-          {filterControls}
-        </div>
+        <div className="hidden items-center gap-3 md:flex">{filterControls}</div>
 
-        <span className="hidden md:inline ml-auto text-[9px] font-pixel text-[var(--muted-foreground)]">
-          {filteredCount} of {cards.length} ideas{hasFilters ? ' (filtered)' : ''}
-        </span>
+        <div className="ml-auto hidden md:block">{count}</div>
       </div>
 
-      {/* Mobile: expandable filter section */}
       {filtersOpen && (
-        <div className="md:hidden mt-2 flex flex-col gap-2 pt-2 border-t border-gray-200">
+        <div className="mt-2.5 grid grid-cols-2 gap-2 border-t-2 border-dashed border-foreground/30 pt-2.5 md:hidden">
           {filterControls}
-          <span className="text-[9px] font-pixel text-[var(--muted-foreground)]">
-            {filteredCount} of {cards.length} ideas{hasFilters ? ' (filtered)' : ''}
-          </span>
+          <div className="col-span-2">{count}</div>
         </div>
       )}
     </div>

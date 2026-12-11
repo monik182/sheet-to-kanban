@@ -15,7 +15,7 @@ export function PixelLoadingBar() {
 
   return (
     <div className="h-screen bg-[var(--background)] flex flex-col items-center justify-center gap-6">
-      <p className="font-pixel text-xs text-[var(--foreground)]">Loading...</p>
+      <p className="font-pixel text-sm text-foreground">Loading...</p>
       <div
         style={{
           display: 'inline-flex',

@@ -5,7 +5,7 @@ import { sendChatMessage } from '../utils/claude'
 export function useChatSession(claudeApiKey: string) {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [isLoading, setIsLoading] = useState(false)
-  const [model, setModel] = useState<ClaudeModel>('claude-sonnet-4-20250514')
+  const [model, setModel] = useState<ClaudeModel>('claude-sonnet-5-5')
 
   const sendMessage = useCallback(async (text: string) => {
     const userMessage: ChatMessage = { role: 'user', content: text }

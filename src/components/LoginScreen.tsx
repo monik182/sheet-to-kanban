@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Button } from '@/components/ui/pixelact-ui/button'
-import { Input } from '@/components/ui/pixelact-ui/input'
-import { Label } from '@/components/ui/pixelact-ui/label'
+import { Button } from '@/components/ui/pixel/button'
+import { Input } from '@/components/ui/pixel/input'
+import { Label } from '@/components/ui/pixel/label'
 
 interface LoginScreenProps {
   onLogin: (token: string, claudeApiKey: string) => void
@@ -19,9 +19,9 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
   }
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-[var(--background)] p-2">
-      <div className="bg-white border-4 border-[var(--foreground)] shadow-[8px_8px_0_rgba(0,0,0,0.2)] max-w-lg w-full p-6">
-        <h1 className="text-sm font-pixel text-[var(--foreground)] mb-6 text-center">
+    <div className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-background p-4">
+      <div className="w-full max-w-md border-2 border-foreground bg-white p-5 shadow-[4px_4px_0_0_var(--foreground)] md:p-6">
+        <h1 className="mb-6 text-center font-pixel text-xl leading-none text-foreground">
           Sheet to Kanban
         </h1>
         <form onSubmit={handleSubmit} className="space-y-4">

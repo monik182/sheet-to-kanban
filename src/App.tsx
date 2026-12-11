@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useCallback } from 'react'
+import { HelpCircle, LogOut, MessageSquare } from 'lucide-react'
 import type { FilterState, SheetCard } from './types'
 import { getConfig, hasRequiredConfig } from './utils/env'
 import { saveSession, loadSession, clearSession, saveClaudeKey, loadClaudeKey, clearClaudeKey } from './utils/session'
@@ -11,8 +12,8 @@ import { FilterBar } from './components/FilterBar'
 import { PixelLoadingBar } from './components/PixelLoadingBar'
 import { NewItemModal } from './components/NewItemModal'
 import { ResizableLayout } from './components/ResizableLayout'
-import { Button } from '@/components/ui/pixelact-ui/button'
-import { Alert, AlertDescription } from '@/components/ui/pixelact-ui/alert'
+import { Button } from '@/components/ui/pixel/button'
+import { Alert, AlertDescription } from '@/components/ui/pixel/alert'
 
 const config = getConfig()
 const configReady = hasRequiredConfig(config)
@@ -80,10 +81,10 @@ function App() {
   }
 
   return (
-    <div className="h-screen bg-[var(--background)] flex flex-col overflow-hidden">
-      <header className="border-b-4 border-[var(--foreground)] bg-[var(--primary)] px-4 py-3 flex items-center justify-between shrink-0">
-        <h1 className="text-sm font-pixel text-[var(--foreground)]">Sheet to Kanban</h1>
-        <div className="flex items-center gap-3">
+    <div className="flex h-dvh flex-col overflow-hidden bg-background">
+      <header className="flex shrink-0 items-center justify-between gap-3 border-b-2 border-foreground bg-primary px-3 py-2 md:px-4">
+        <h1 className="truncate font-pixel text-lg leading-none text-foreground">Sheet to Kanban</h1>
+        <div className="flex shrink-0 items-center gap-2">
           <Button
             onClick={() => {
               setChatOpen(true)
@@ -91,56 +92,37 @@ function App() {
               setChatSessionId(id => id + 1)
             }}
             variant="secondary"
-            size="sm"
+            size="icon"
             title="Chat with AI"
+            aria-label="Chat with AI"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 13 11" fill="currentColor">
-              <rect x="2" y="0" width="9" height="1"/>
-              <rect x="1" y="1" width="1" height="1"/>
-              <rect x="11" y="1" width="1" height="1"/>
-              <rect x="0" y="2" width="1" height="4"/>
-              <rect x="12" y="2" width="1" height="4"/>
-              <rect x="1" y="6" width="4" height="1"/>
-              <rect x="8" y="6" width="4" height="1"/>
-              <rect x="5" y="7" width="1" height="1"/>
-              <rect x="7" y="7" width="1" height="1"/>
-              <rect x="6" y="8" width="1" height="1"/>
-              <rect x="4" y="3" width="1" height="1"/>
-              <rect x="6" y="3" width="1" height="1"/>
-              <rect x="8" y="3" width="1" height="1"/>
-            </svg>
+            <MessageSquare size={16} />
           </Button>
           <Button
             onClick={() => setShowInstructions(true)}
             variant="secondary"
-            size="sm"
+            size="icon"
             title="Setup instructions"
+            aria-label="Setup instructions"
           >
-            ?
+            <HelpCircle size={16} />
           </Button>
           <Button
             onClick={handleUnauthorized}
             variant="secondary"
-            size="sm"
+            size="icon"
             title="Logout"
+            aria-label="Logout"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 11 11" fill="currentColor">
-              <rect x="0" y="0" width="8" height="2"/>
-              <rect x="0" y="0" width="2" height="11"/>
-              <rect x="0" y="9" width="8" height="2"/>
-              <rect x="3" y="4" width="5" height="2"/>
-              <rect x="7" y="3" width="2" height="1"/>
-              <rect x="7" y="6" width="2" height="1"/>
-              <rect x="9" y="4" width="2" height="2"/>
-            </svg>
+            <LogOut size={16} />
           </Button>
         </div>
       </header>
 
       {error && (
         <div className="mx-4 mt-3">
-          <Alert variant="destructive" font="normal">
-            <AlertDescription className="font-body">
+          <Alert variant="destructive">
+            <AlertDescription>
               {error} — check your environment variable configuration.
             </AlertDescription>
           </Alert>
@@ -157,7 +139,7 @@ function App() {
         />
       )}
 
-      <div className="flex-1 overflow-hidden">
+      <div className="min-h-0 flex-1 overflow-hidden">
         <ResizableLayout
           chatOpen={chatOpen}
           initialPrompt={chatPrompt ?? undefined}
