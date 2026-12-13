@@ -22,36 +22,24 @@ export function ResizableLayout({
     return <>{children}</>
   }
 
+  // A single ChatPanel: a second mounted copy would send the prompt to the API again
   return (
-    <>
-      {/* Mobile: show board normally + chat as full-screen overlay */}
-      <div className="md:hidden h-full">
+    <PanelGroup orientation="horizontal" className="h-full">
+      <Panel defaultSize={50} minSize={30}>
         {children}
-      </div>
-      <div className="md:hidden fixed inset-0 z-40 bg-[var(--background)]">
-        <ChatPanel
-          key={`mobile-${chatSessionId}`}
-          claudeApiKey={claudeApiKey}
-          initialPrompt={initialPrompt}
-          onClose={onCloseChat}
-        />
-      </div>
-
-      {/* Desktop: resizable side panel */}
-      <PanelGroup orientation="horizontal" className="hidden md:flex h-full">
-        <Panel defaultSize={50} minSize={30}>
-          {children}
-        </Panel>
-        <PanelResizeHandle className="w-1 bg-[var(--foreground)] cursor-col-resize hover:bg-[var(--primary)] transition-colors" />
-        <Panel defaultSize={50} minSize={30}>
+      </Panel>
+      <PanelResizeHandle className="max-md:hidden w-1 bg-[var(--foreground)] cursor-col-resize hover:bg-[var(--primary)] transition-colors" />
+      <Panel defaultSize={50} minSize={30}>
+        {/* Full-screen overlay on mobile, side panel on desktop */}
+        <div className="h-full max-md:fixed max-md:inset-0 max-md:z-40 bg-[var(--background)]">
           <ChatPanel
             key={chatSessionId}
             claudeApiKey={claudeApiKey}
             initialPrompt={initialPrompt}
             onClose={onCloseChat}
           />
-        </Panel>
-      </PanelGroup>
-    </>
+        </div>
+      </Panel>
+    </PanelGroup>
   )
 }
