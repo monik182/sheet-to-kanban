@@ -2,14 +2,15 @@
 
 A pixel-art themed Kanban board that uses Google Sheets as its backend, with an integrated AI chat panel powered by Claude for product ideation and refinement.
 
-<!-- Replace with a screenshot of the full board -->
-![Sheet to Kanban — Board View](screenshots/board-overview.png)
+![Sheet to Kanban board with To Do, In Progress and Blocked columns](screenshots/v3-kanban-board.png)
 
 ---
 
 ## Demo
 
-![Demo](screenshots/demo.gif)
+| Desktop | Mobile |
+|:-:|:-:|
+| <img src="screenshots/v3-kanban-demo.gif" alt="Demo: dragging a card to In Progress and opening the Claude chat on desktop" width="640"> | <img src="screenshots/v3-kanban-demo-mobile.gif" alt="Demo: moving a card and opening the Claude chat on a phone" width="200"> |
 
 ---
 
@@ -20,17 +21,13 @@ A pixel-art themed Kanban board that uses Google Sheets as its backend, with an 
 - Auto-saves status changes back to your Google Sheet in real time
 - Priority badges, tags, and SaaS indicators on each card
 
-<!-- Replace with a screenshot of a card being dragged between columns -->
-![Drag and Drop](screenshots/drag-and-drop.png)
-
 **AI Chat Panel**
 - Integrated Claude AI assistant for refining product ideas
 - "Build with AI" button on any card generates a structured prompt
 - Resizable split-pane layout — work on your board and chat side by side
 - Supports Claude Sonnet, Opus and Haiku models
 
-<!-- Replace with a screenshot of the chat panel open alongside the board -->
-![AI Chat Panel](screenshots/chat-panel.png)
+![Kanban board with the Claude chat panel open beside it](screenshots/v3-kanban-chat.png)
 
 **Filtering & Search**
 - Filter cards by search text, priority level, tags, or SaaS potential
@@ -39,9 +36,6 @@ A pixel-art themed Kanban board that uses Google Sheets as its backend, with an 
 **Pixel-Art UI**
 - Custom `pixelact-ui` component library with retro aesthetic
 - Pixel fonts, chunky borders, and pastel color-coded columns
-
-<!-- Replace with a close-up screenshot of a few cards showing the pixel art style -->
-![Pixel Art UI](screenshots/pixel-ui-closeup.png)
 
 ---
 
@@ -125,10 +119,12 @@ Your Google Sheet should have these columns:
 
 ---
 
-## Screenshots
+## Mobile
 
-| Board Overview | AI Chat | Card Detail |
+On a phone the board becomes tabs, and cards move with a selector instead of dragging.
+
+| One column at a time | Move with a tap | Full-screen chat |
 |:-:|:-:|:-:|
-| ![Board](screenshots/board-overview.png) | ![Chat](screenshots/chat-panel.png) | ![Card](screenshots/pixel-ui-closeup.png) |
+| <img src="screenshots/v3-kanban-mobile-board.png" alt="Kanban board on a phone with column tabs" width="240"> | <img src="screenshots/v3-kanban-mobile-move.png" alt="Column selector open on a card on mobile" width="240"> | <img src="screenshots/v3-kanban-mobile-chat.png" alt="Claude chat full screen on a phone" width="240"> |
 
 ---
