@@ -43,8 +43,8 @@ A pixel-art themed Kanban board that uses Google Sheets as its backend, with an 
 
 ```
 ┌─────────────┐       ┌─────────────────┐       ┌──────────────┐
-│   React UI  │──────>│  Backend API    │──────>│ Google Sheet  │
-│  (Vite/TS)  │<──────│  (REST)         │<──────│ (Data Store)  │
+│   React UI  │──────>│  Backend API    │──────>│ Google Sheet │
+│  (Vite/TS)  │<──────│  (REST)         │<──────│ (Data Store) │
 └──────┬──────┘       └─────────────────┘       └──────────────┘
        │
        │  Claude API
